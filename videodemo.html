@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Video Demo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+        }
+
+        .hamburger {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            display: block;
+            height: 4px;
+            width: 100%;
+            background: #667eea;
+            border-radius: 4px;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .side-nav {
+            position: fixed;
+            top: 0;
+            left: -260px;
+            width: 260px;
+            height: 100vh;
+            background: rgba(20, 29, 45, 0.96);
+            box-shadow: 4px 0 20px rgba(0,0,0,0.35);
+            padding: 80px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            transition: left 0.35s ease;
+            z-index: 1000;
+        }
+
+        .side-nav.open {
+            left: 0;
+        }
+
+        .side-nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            padding: 12px 14px;
+            border-radius: 8px;
+            transition: background 0.2s ease;
+        }
+
+        .side-nav a:hover {
+            background: rgba(255,255,255,0.12);
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+
+        .video-container {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        video {
+            width: 100%;
+            max-width: 800px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="hamburger" onclick="toggleNav()" aria-label="Toggle navigation menu" role="button" tabindex="0">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+<nav class="side-nav" id="sideNav" aria-label="Main navigation">
+  <a href="index.html">Home Page</a>
+  <a href="project.html">Projects</a>
+  <a href="about us.html">About Us</a>
+  <a href="contact us.html">Contact Us</a>
+  <a href="videodemo.html">Video Demo</a>
+</nav>
+
+    <h1>My Screen Recording</h1>
+
+    <div class="video-container">
+        <video controls>
+            <source src="C:\Users\jamar\Downloads\13-55-27.mp4" type="video/mp4">
+        .
+        </video>
+    </div>
+
+<script>
+function toggleNav() {
+  const nav = document.getElementById('sideNav');
+  nav.classList.toggle('open');
+}
+
+// Close side nav when clicking outside on mobile
+window.addEventListener('click', function (e) {
+  const nav = document.getElementById('sideNav');
+  const hamburger = document.querySelector('.hamburger');
+  if (!nav.contains(e.target) && !hamburger.contains(e.target)) {
+    nav.classList.remove('open');
+  }
+});
+</script>
+
+</body>
+</html>
+
+</body>
+</html>

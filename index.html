@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .profile-img{
+        
+            display: block;
+            width: 100%;
+            border-radius: 55%;
+}
+
+.text {
+  background-color: #4CAF50;
+  color: white;
+  font-size: 16px;
+  padding: 16px 32px;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            border: 10px solid rgb(122, 137, 129);
+        }
+
+        .hamburger {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            display: block;
+            height: 4px;
+            width: 100%;
+            background: #667eea;
+            border-radius: 4px;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .side-nav {
+            position: fixed;
+            top: 0;
+            left: -260px;
+            width: 260px;
+            height: 100vh;
+            background: rgba(20, 29, 45, 0.96);
+            box-shadow: 4px 0 20px rgba(0,0,0,0.35);
+            padding: 80px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            transition: left 0.35s ease;
+            z-index: 1000;
+        }
+
+        .side-nav:hover {
+            animation: flash 0.6s ease-in-out;
+        }
+
+        @keyframes flash {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .side-nav.open {
+            left: 0;
+        }
+
+        .side-nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            padding: 12px 14px;
+            border-radius: 8px;
+            transition: background 0.2s ease;
+        }
+
+        .side-nav a:hover {
+            background: rgba(255,255,255,0.12);
+        }
+
+        .container {
+            display: grid;
+            grid-template-areas: 
+                "header header header"
+                "nav nav nav"
+                "right content content"
+                "footer footer footer";
+            grid-template-columns: 1fr 2fr 1fr;
+            grid-template-rows: auto auto 1fr auto;
+            min-height: 100vh;
+        }
+
+        header {
+            grid-area: header;
+            background-color: rgb(57, 76, 100);
+            color: rgb(0, 0, 0);
+            text-align: center;
+            text-decoration: underline;
+            padding: 10px;
+            font-size: 24px;
+        }
+        nav {
+            grid-area: nav;
+            background-color: rgb(247, 247, 247);
+            display: flex;
+            text-shadow: 1px 1px 2px gray;
+            justify-content: center;
+            padding: 10px;
+        }
+        nav a {
+            color: rgb(0, 0, 0);
+            text-decoration: none;
+            padding: 5px 10px;
+        }
+        nav a:hover {
+            background-color: rgb(175, 184, 186);
+            border-radius: 5px;
+        }
+        .content {
+            grid-area: content;
+            background-color: #667eea;
+            opacity: 0.9;
+            color: white;
+            padding: 20px;
+            overflow-y: visible;
+            font-size: 19px;
+            max-height: none;
+        }
+
+        .intro-box {
+            background-color: #333;
+            color: #fff;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+            margin-bottom: 24px;
+            line-height: 1.8;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .intro-box p {
+            margin: 0;
+            margin-bottom: 16px;
+        }
+
+        .right {
+            grid-area: right;
+            background-color: rgb(245, 246, 245);
+            padding: 10px;
+            text-align: right;
+        }
+        footer {
+            grid-area: footer;
+            background-color: rgb(227, 227, 227);
+            color: white;
+            text-align: left;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hamburger" onclick="toggleNav()" aria-label="Toggle navigation menu" role="button" tabindex="0">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <nav class="side-nav" id="sideNav" aria-label="Main navigation">
+            <a href="index.html">Home Page</a>
+            <a href="project.html">Projects</a>
+            <a href="about us.html">About Us</a>
+            <a href="contact us.html">Contact Us</a>
+            <a href="videodemo.html">Video Demo</a>
+        </nav>
+
+        <header>WELCOME TO JAMARIOS PORTFOLIO</header>
+        <nav>
+            <a href="#">Video demo</a>
+        </nav>
+
+        <div class="content">
+            <div class="intro-box">
+                <p>Welcome to my web development portfolio! I'm Jamario, and I am passionate about crafting dynamic, user-friendly websites that not only meet functional requirements but also captivate visitors with their aesthetic appeal.</p>
+                <p>With a solid foundation in HTML and CSS, I create engaging digital experiences that reflect my commitment to innovation and quality. In my projects, I utilize HTML to build a robust framework that ensures seamless navigation and accessibility, making it easy for users to connect with the content. Meanwhile, my expertise in CSS allows me to enhance each website's visual elements, bringing my creative visions to life.</p>
+                <p>I believe that a well-designed site should not only look good but also provide an intuitive user experience. My portfolio showcases a diverse range of projects that highlight my dedication to staying current with industry trends and best practices.</p>
+                <p>I embrace responsive design principles to ensure that my websites perform beautifully across all devices, adapting to the needs of every user. This adaptability is key to my approach, as I strive to create impactful web experiences that resonate with audiences.</p>
+                <p>Thank you for visiting my portfolio. I invite you to explore my work and discover how I blend functionality with artistry to deliver memorable digital experiences. I look forward to the opportunity to collaborate on exciting projects!</p>
+            </div>
+        </div>
+        <div class="right">
+            <img src="C:\Users\jamar\OneDrive\Documents\website w1\b24c0041-8d02-44a2-ac5c-4addbf985512.jpg" alt="profile" class="profile-img" />
+        </div>
+        <footer>© Jamario moore 2026</footer>
+    </div>
+
+    <script>
+    function toggleNav() {
+        const nav = document.getElementById('sideNav');
+        nav.classList.toggle('open');
+    }
+
+    window.addEventListener('click', function (e) {
+        const nav = document.getElementById('sideNav');
+        const hamburger = document.querySelector('.hamburger');
+        if (!nav.contains(e.target) && !hamburger.contains(e.target)) {
+            nav.classList.remove('open');
+        }
+    });
+    </script>
+</body>
+</html>
+
